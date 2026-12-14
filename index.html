@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>holyshyte.com — Moments that stop you cold.</title>
+  <meta
+    name="description"
+    content="Jaw-dropping videos and stories curated with a clean, no-dirt standard and straight badges for what's real, staged, or AI-generated."
+  />
+  <style>
+    :root {
+      --hs-bg: #111318;
+      --hs-surface: #181c24;
+      --hs-surface-2: #141820;
+      --hs-border: rgba(255, 255, 255, 0.1);
+      --hs-border-strong: rgba(255, 255, 255, 0.22);
+      --hs-text: #f3f5f8;
+      --hs-muted: #a6b0c3;
+      --hs-accent: #7dd3fc;
+      --hs-accent-ink: #091018;
+
+      /* Reality Badge palettes */
+      --hs-real-bg: rgba(16, 185, 129, 0.14);
+      --hs-real-border: rgba(16, 185, 129, 0.45);
+      --hs-real-text: #6ee7b7;
+
+      --hs-illusion-bg: rgba(245, 158, 11, 0.14);
+      --hs-illusion-border: rgba(245, 158, 11, 0.45);
+      --hs-illusion-text: #fcd34d;
+
+      --hs-ai-bg: rgba(168, 85, 247, 0.15);
+      --hs-ai-border: rgba(168, 85, 247, 0.45);
+      --hs-ai-text: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--hs-bg);
+      color: var(--hs-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hs-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Navigation */
+    .hs-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 19, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hs-border);
+    }
+
+    .hs-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 64px;
+      padding: 10px 0;
+    }
+
+    .hs-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .hs-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .hs-nav__link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--hs-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .hs-nav__link:hover,
+    .hs-nav__link.is-current {
+      color: var(--hs-text);
+    }
+
+    .hs-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--hs-accent);
+      color: var(--hs-accent-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .hs-nav__cta:hover {
+      opacity: 0.92;
+    }
+
+    /* Hero Section */
+    .hs-hero {
+      padding: 44px 0 28px;
+    }
+
+    .hs-hero__title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.8vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      max-width: 18ch;
+    }
+
+    .hs-hero__sub {
+      margin: 0 0 20px;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--hs-muted);
+      max-width: 64ch;
+    }
+
+    .hs-hero__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hs-btn-primary,
+    .hs-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hs-btn-primary {
+      background: var(--hs-accent);
+      color: var(--hs-accent-ink);
+    }
+
+    .hs-btn-secondary {
+      background: var(--hs-surface);
+      color: var(--hs-text);
+      border: 1px solid var(--hs-border);
+    }
+
+    .hs-btn-secondary:hover {
+      border-color: var(--hs-border-strong);
+    }
+
+    /* Anchor Scroll Clearance */
+    #feed {
+      scroll-margin-top: 84px;
+    }
+
+    /* Filter Bar */
+    .hs-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      background: var(--hs-surface);
+      border: 1px solid var(--hs-border);
+      border-radius: 12px;
+    }
+
+    .hs-filters__group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hs-filters__label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--hs-muted);
+      margin-right: 4px;
+    }
+
+    .hs-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 240px;
+      max-width: 420px;
+    }
+
+    .hs-search-input {
+      width: 100%;
+      background: var(--hs-surface-2);
+      color: var(--hs-text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 32px 6px 14px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hs-search-input::placeholder {
+      color: var(--hs-muted);
+      opacity: 0.78;
+    }
+
+    .hs-search-input:focus {
+      outline: none;
+      border-color: var(--hs-accent);
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.16);
+    }
+
+    .hs-search-clear {
+      position: absolute;
+      right: 8px;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--hs-muted);
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+
+    .hs-search-clear:hover {
+      color: var(--hs-text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hs-filter-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--hs-text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hs-filter-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hs-filter-btn.is-active {
+      background: var(--hs-accent);
+      border-color: var(--hs-accent);
+      color: var(--hs-accent-ink);
+    }
+
+    .hs-filters__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--hs-border);
+      font-size: 0.84rem;
+      color: var(--hs-muted);
+    }
+
+    .hs-filter-reset {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--hs-accent);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hs-filter-reset:hover {
+      text-decoration: underline;
+    }
+
+    /* Feed Grid & Cards */
+    .hs-feed {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding-bottom: 24px;
+    }
+
+    .hs-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--hs-surface);
+      border: 1px solid var(--hs-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hs-card:hover {
+      border-color: var(--hs-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .hs-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--hs-border);
+    }
+
+    .hs-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--hs-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hs-tag:hover {
+      color: var(--hs-text);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hs-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .hs-badge--real {
+      background: var(--hs-real-bg);
+      border-color: var(--hs-real-border);
+      color: var(--hs-real-text);
+    }
+
+    .hs-badge--illusion {
+      background: var(--hs-illusion-bg);
+      border-color: var(--hs-illusion-border);
+      color: var(--hs-illusion-text);
+    }
+
+    .hs-badge--ai {
+      background: var(--hs-ai-bg);
+      border-color: var(--hs-ai-border);
+      color: var(--hs-ai-text);
+    }
+
+    .hs-card__media {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: var(--hs-surface-2);
+      overflow: hidden;
+    }
+
+    .hs-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hs-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+    }
+
+    .hs-card__title {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+
+    .hs-card__title a {
+      text-decoration: none;
+    }
+
+    .hs-card__title a:hover {
+      color: var(--hs-accent);
+    }
+
+    .hs-card__hook {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .hs-card__context {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--hs-muted);
+    }
+
+    .hs-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      margin-top: auto;
+      border-top: 1px solid var(--hs-border);
+      font-size: 0.82rem;
+    }
+
+    .hs-card__credit {
+      color: var(--hs-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hs-card__credit strong {
+      color: var(--hs-text);
+      font-weight: 600;
+    }
+
+    .hs-card__source-link {
+      color: var(--hs-accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hs-card__source-link:hover {
+      text-decoration: underline;
+    }
+
+    .hs-empty-state {
+      padding: 28px 16px;
+      margin-bottom: 24px;
+      text-align: center;
+      color: var(--hs-muted);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+    }
+
+    /* Submit a Tip Section */
+    .hs-tip-section {
+      padding: 20px 0 56px;
+      scroll-margin-top: 84px;
+    }
+
+    .hs-tip-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--hs-surface);
+      border: 1px solid var(--hs-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .hs-tip-card__eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hs-accent);
+      margin-bottom: 6px;
+    }
+
+    .hs-tip-card__title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .hs-tip-card__sub {
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--hs-muted);
+    }
+
+    .hs-tip-card__sub a {
+      color: var(--hs-accent);
+      text-decoration: none;
+    }
+
+    .hs-tip-card__sub a:hover {
+      text-decoration: underline;
+    }
+
+    .hs-tip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .hs-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hs-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .hs-field--check {
+      justify-content: flex-end;
+    }
+
+    .hs-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--hs-text);
+    }
+
+    .hs-req {
+      color: var(--hs-accent);
+    }
+
+    .hs-input,
+    .hs-select,
+    .hs-textarea {
+      width: 100%;
+      background: var(--hs-surface-2);
+      color: var(--hs-text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hs-input:focus,
+    .hs-select:focus,
+    .hs-textarea:focus {
+      outline: none;
+      border-color: var(--hs-accent);
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.16);
+    }
+
+    .hs-textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .hs-hint {
+      font-size: 0.78rem;
+      color: var(--hs-muted);
+    }
+
+    .hs-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--hs-muted);
+      cursor: pointer;
+      padding-top: 4px;
+    }
+
+    .hs-check-label strong {
+      color: var(--hs-text);
+    }
+
+    .hs-checkbox {
+      margin-top: 2px;
+      accent-color: var(--hs-accent);
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .hs-tip-feedback {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .hs-tip-feedback--error {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .hs-tip-feedback--success {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .hs-tip-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .hs-tip-submit {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      background: var(--hs-accent);
+      color: var(--hs-accent-ink);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .hs-tip-submit:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .hs-tip-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .hs-tip-clear {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--hs-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--hs-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hs-tip-clear:hover {
+      color: var(--hs-text);
+      border-color: var(--hs-border-strong);
+    }
+
+    /* Footer */
+    .hs-footer {
+      border-top: 1px solid var(--hs-border);
+      padding: 24px 0 36px;
+      color: var(--hs-muted);
+      font-size: 0.88rem;
+    }
+
+    .hs-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hs-footer__links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hs-footer__links a {
+      color: var(--hs-muted);
+      text-decoration: none;
+    }
+
+    .hs-footer__links a:hover {
+      color: var(--hs-text);
+    }
+
+    @media (max-width: 600px) {
+      .hs-hero {
+        padding-top: 32px;
+      }
+
+      .hs-tip-card {
+        padding: 18px;
+      }
+
+      .hs-tip-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hs-header">
+    <div class="hs-container hs-header__inner">
+      <a class="hs-brand" href="./index.html">HOLYSHYTE.COM</a>
+      <nav class="hs-nav" aria-label="Primary navigation">
+        <a class="hs-nav__link is-current" href="./index.html#feed">Feed</a>
+        <a class="hs-nav__link" href="./about.html#reality-rules">Reality Rules</a>
+        <a class="hs-nav__link" href="./about.html">About</a>
+        <a class="hs-nav__cta" href="./index.html#submit-tip">Submit a Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hs-container">
+    <section class="hs-hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hs-hero__title">Moments that stop you cold.</h1>
+      <p class="hs-hero__sub">
+        Jaw-dropping videos and stories curated with a clean, no-dirt standard and straight badges for what's real, staged, or AI-generated.
+      </p>
+      <div class="hs-hero__actions">
+        <a class="hs-btn-primary" href="#feed">Explore the Feed</a>
+        <a class="hs-btn-secondary" href="./about.html#reality-rules">How Reality Badges Work</a>
+      </div>
+    </section>
+
+    <section id="feed" aria-label="Curated feed and filters">
+      <div class="hs-filters" aria-label="Filter feed posts">
+        <div class="hs-filters__group" role="group" aria-label="Filter by category">
+          <span class="hs-filters__label">Category:</span>
+          <button type="button" class="hs-filter-btn is-active" data-filter-category="ALL">All</button>
+          <button type="button" class="hs-filter-btn" data-filter-category="Physics & Nature">Physics &amp; Nature</button>
+          <button type="button" class="hs-filter-btn" data-filter-category="Human Feats">Human Feats</button>
+          <button type="button" class="hs-filter-btn" data-filter-category="Weird History">Weird History</button>
+          <button type="button" class="hs-filter-btn" data-filter-category="Craft & Illusions">Craft &amp; Illusions</button>
+          <button type="button" class="hs-filter-btn" data-filter-category="AI Wonders">AI Wonders</button>
+        </div>
+
+        <div class="hs-filters__group" role="group" aria-label="Filter by reality badge">
+          <span class="hs-filters__label">Reality:</span>
+          <button type="button" class="hs-filter-btn is-active" data-filter-badge="ALL">All</button>
+          <button type="button" class="hs-filter-btn" data-filter-badge="REAL">REAL</button>
+          <button type="button" class="hs-filter-btn" data-filter-badge="STAGED / ILLUSION">STAGED / ILLUSION</button>
+          <button type="button" class="hs-filter-btn" data-filter-badge="AI-GENERATED">AI-GENERATED</button>
+        </div>
+
+        <div class="hs-filters__group">
+          <label class="hs-filters__label" for="hs-search-input">Search:</label>
+          <div class="hs-search-wrap">
+            <input
+              id="hs-search-input"
+              type="search"
+              class="hs-search-input"
+              placeholder="Keywords, tricks, sources, or @handle..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="hs-search-clear"
+              class="hs-search-clear"
+              aria-label="Clear search query"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="hs-filters__status">
+          <span id="hs-filter-count">Showing all 6 posts</span>
+          <button type="button" id="hs-filter-reset" class="hs-filter-reset" hidden>Reset filters</button>
+        </div>
+      </div>
+
+      <div id="hs-feed-grid" class="hs-feed">
+        <!-- hs-001 -->
+        <article class="hs-card" data-category="Weird History" data-badge="REAL">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-weird-history">Weird History</a>
+            <a class="hs-badge hs-badge--real" href="./about.html#reality-rules">REAL</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1200&q=80"
+              alt="Vintage rail tracks and engineering inspiration"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-001">The Rotor Plane That Replaced Wings With Spinning Cylinders</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> Engineers actually tried flying aircraft with spinning cylinders instead of traditional wings—and the physics really works.
+            </p>
+            <p class="hs-card__context">
+              Using the Magnus effect, rotating cylinders deflect airflow and generate lift in a way that looks completely wrong at first glance.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>Historical Aviation Archive</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Flettner_rotor"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+
+        <!-- hs-002: Replace source URL with real reference before launch -->
+        <article class="hs-card" data-category="Craft & Illusions" data-badge="STAGED / ILLUSION">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-craft-illusions">Craft &amp; Illusions</a>
+            <a class="hs-badge hs-badge--illusion" href="./about.html#reality-rules">STAGED / ILLUSION</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+              alt="Water droplets catching bright light"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-002">Water That Appears to Freeze and Float Mid-Air</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> A stream of water looks like a sculpture of frozen droplets hovering motionless in the air.
+            </p>
+            <p class="hs-card__context">
+              A stroboscopic light pulses in sync with flowing water so your eyes catch the exact same droplet position on each flash.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>Visual Trick Demo</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Stroboscopic_effect"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+
+        <!-- hs-003: Replace source URL with real reference before launch -->
+        <article class="hs-card" data-category="AI Wonders" data-badge="AI-GENERATED">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-ai-wonders">AI Wonders</a>
+            <a class="hs-badge hs-badge--ai" href="./about.html#reality-rules">AI-GENERATED</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80"
+              alt="Deep ocean waters and atmospheric light"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-003">A Glass-Domed Sub Gliding Through a Glowing Deep-Sea Trench</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> A sleek, panoramic vessel glides silently past towering glowing spires deep beneath the ocean.
+            </p>
+            <p class="hs-card__context">
+              Labeled AI-GENERATED upfront—deep-ocean pressure makes a giant clear dome like this impractical in reality, so enjoy the pure visual imagination.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>AI Concept Showcase</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Submersible"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+
+        <!-- hs-004: Replace source URL with real reference before launch -->
+        <article class="hs-card" data-category="Physics & Nature" data-badge="REAL">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-physics-nature">Physics &amp; Nature</a>
+            <a class="hs-badge hs-badge--real" href="./about.html#reality-rules">REAL</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+              alt="Dark textured surface and sharp geometric ridges"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-004">Ferrofluid Spikes Dancing to Sound on a Speaker</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> A glossy black puddle of liquid magnet rises into sharp, bristling peaks that pulse in time with bass notes.
+            </p>
+            <p class="hs-card__context">
+              Ferrofluid is a liquid suspension of tiny magnetic nanoparticles. When a magnet sits beneath a thin speaker membrane, shifting magnetic forces and sound vibrations pull the liquid into spiky ridges along magnetic field lines—no digital trickery required.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>Acoustic Lab Demo</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Ferrofluid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+
+        <!-- hs-005: Replace source URL with real reference before launch -->
+        <article class="hs-card" data-category="Human Feats" data-badge="STAGED / ILLUSION">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-human-feats">Human Feats</a>
+            <a class="hs-badge hs-badge--illusion" href="./about.html#reality-rules">STAGED / ILLUSION</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+              alt="Hands focused on a precision balance and close-up demonstration"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-005">The Giant Coin Balanced on Two Fingertips</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> A performer balances a dinner-plate-sized metal coin effortlessly on two fingertips while tilting it at wild angles.
+            </p>
+            <p class="hs-card__context">
+              Marked STAGED / ILLUSION because the "heavy metal" disc is a lightweight foam-core or balsa prop with a hidden counterweight and an off-camera support wire/pivot during the steepest tilt. It looks like impossible finger balance, and the trick behind it is half the fun.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>Stage Prop Breakdown</strong> &middot; Tip: <strong>@curious_maren</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Stage_magic"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+
+        <!-- hs-006: Replace source URL with real reference before launch -->
+        <article class="hs-card" data-category="Weird History" data-badge="AI-GENERATED">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-weird-history">Weird History</a>
+            <a class="hs-badge hs-badge--ai" href="./about.html#reality-rules">AI-GENERATED</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80"
+              alt="Grand historic library shelves and warm architectural lighting"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-006">A Clocktower Library Where Books Float Along Brass Rails</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> Inside a towering Victorian clockwork hall, leather-bound volumes glide smoothly along overhead brass tracks right to a reader's desk.
+            </p>
+            <p class="hs-card__context">
+              Clearly labeled AI-GENERATED so you can take it in as pure visual daydreaming. Pneumatic book tubes existed in real historical libraries and post offices, but this whole brass-rail clocktower sanctuary is a synthetic AI creation.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>Retro-Futurism AI Reel</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Pneumatic_tube"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+<!-- hs-007 -->
+        <article class="hs-card" data-category="Physics & Nature" data-badge="REAL">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-physics-nature">Physics &amp; Nature</a>
+            <a class="hs-badge hs-badge--real" href="./about.html#reality-rules">REAL</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80"
+              alt="Glassware and light refraction in a laboratory setting"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-007">A Glass Drop That Shrugs Off a Hammer—Until You Snap Its Tail</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> Molten glass dripped into cold water forms a bulbous head tough enough to take heavy force, yet a small nick on its thin tail shatters the entire drop into fine dust.
+            </p>
+            <p class="hs-card__context">
+              Rapid quenching in cold water locks high compressive stress along the outer shell and tensile stress inside—so once a crack reaches the tension zone in the tail, stored strain energy races through the glass in branching fractures.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>Physics &amp; Glass Archive</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://en.wikipedia.org/wiki/Prince_Rupert%27s_drop"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+
+        <!-- hs-008 -->
+        <article class="hs-card" data-category="Craft & Illusions" data-badge="STAGED / ILLUSION">
+          <div class="hs-card__meta">
+            <a class="hs-tag" href="#category-craft-illusions">Craft &amp; Illusions</a>
+            <a class="hs-badge hs-badge--illusion" href="./about.html#reality-rules">STAGED / ILLUSION</a>
+          </div>
+          <div class="hs-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80"
+              alt="Artist brushes and colorful chalk or paint materials on a work surface"
+              loading="lazy"
+            />
+          </div>
+          <div class="hs-card__body">
+            <h2 class="hs-card__title">
+              <a href="#hs-008">Flat Pavement That Looks Like a Deep Chasm From One Angle</a>
+            </h2>
+            <p class="hs-card__hook">
+              <strong>Hook:</strong> A stretch of ordinary sidewalk or plaza pavement suddenly reads as a steep drop-off or giant pit when viewed through a camera or phone screen.
+            </p>
+            <p class="hs-card__context">
+              Artists distort perspective and shading across flat ground so the geometry lines up from a single vantage point—step to the side or look straight down without the camera angle, and the depth flattens back out.
+            </p>
+          </div>
+          <footer class="hs-card__footer">
+            <span class="hs-card__credit">Source: <strong>3D Pavement Art Gallery</strong></span>
+            <a
+              class="hs-card__source-link"
+              href="https://www.julianbeever.net/pavement-art-3d-illusions/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original &rarr;
+            </a>
+          </footer>
+        </article>
+      </div>
+
+      <p id="hs-empty-state" class="hs-empty-state" hidden>
+        No posts match your current filters or search query.
+        <button type="button" id="hs-empty-reset" class="hs-filter-reset">Show all posts</button>
+      </p>
+    </section>
+
+    <section id="submit-tip" class="hs-tip-section" aria-labelledby="submit-tip-heading">
+      <div class="hs-tip-card">
+        <div class="hs-tip-card__header">
+          <span class="hs-tip-card__eyebrow">Reader Submissions</span>
+          <h2 id="submit-tip-heading" class="hs-tip-card__title">Submit a Tip</h2>
+          <p class="hs-tip-card__sub">
+            Spotted a clip, story, or illusion that stops you cold? Send the link and a quick note. Every tip is reviewed by hand under our <a href="./about.html#no-dirt-standard">No-Dirt Standard</a> and tagged honestly using our <a href="./about.html#reality-rules">Reality Rules</a>.
+          </p>
+        </div>
+
+        <form id="hs-tip-form" class="hs-tip-form" novalidate>
+          <div class="hs-tip-grid">
+            <div class="hs-field hs-field--full">
+              <label class="hs-label" for="tip-url">Source URL <span class="hs-req">*</span></label>
+              <input
+                id="tip-url"
+                name="source_url"
+                type="url"
+                class="hs-input"
+                placeholder="https://example.com/interesting-clip"
+                required
+              />
+              <span class="hs-hint">Link to the original post, video, article, or creator page.</span>
+            </div>
+
+            <div class="hs-field">
+              <label class="hs-label" for="tip-category">Category <span class="hs-req">*</span></label>
+              <select id="tip-category" name="category" class="hs-select" required>
+                <option value="" selected disabled>Choose a category</option>
+                <option value="Physics & Nature">Physics &amp; Nature</option>
+                <option value="Human Feats">Human Feats</option>
+                <option value="Weird History">Weird History</option>
+                <option value="Craft & Illusions">Craft &amp; Illusions</option>
+                <option value="AI Wonders">AI Wonders</option>
+              </select>
+            </div>
+
+            <div class="hs-field">
+              <label class="hs-label" for="tip-reality">Best Guess Reality Badge</label>
+              <select id="tip-reality" name="reality_guess" class="hs-select">
+                <option value="Unsure — verify">Unsure — let editors check</option>
+                <option value="REAL">REAL</option>
+                <option value="STAGED / ILLUSION">STAGED / ILLUSION</option>
+                <option value="AI-GENERATED">AI-GENERATED</option>
+              </select>
+            </div>
+
+            <div class="hs-field hs-field--full">
+              <label class="hs-label" for="tip-hook">Why does it stop you cold? <span class="hs-req">*</span></label>
+              <textarea
+                id="tip-hook"
+                name="note"
+                class="hs-textarea"
+                rows="3"
+                placeholder="One or two quick lines on what makes it jaw-dropping or how an illusion/AI trick works..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="hs-field">
+              <label class="hs-label" for="tip-credit">Tip Credit Handle (Optional)</label>
+              <input
+                id="tip-credit"
+                name="tip_credit"
+                type="text"
+                class="hs-input"
+                placeholder="@yourhandle or name"
+              />
+              <span class="hs-hint">Credited on the card if your tip goes live.</span>
+            </div>
+
+            <div class="hs-field hs-field--check">
+              <label class="hs-check-label">
+                <input id="tip-nodirt" name="no_dirt_confirm" type="checkbox" class="hs-checkbox" required />
+                <span>
+                  Fits the <strong>No-Dirt Standard</strong> (no gore, animal cruelty, real-world harm, or sleaze).
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="hs-tip-feedback" class="hs-tip-feedback" role="status" aria-live="polite" hidden></div>
+
+          <div class="hs-tip-actions">
+            <button type="submit" class="hs-tip-submit">Send Tip</button>
+            <button type="reset" class="hs-tip-clear">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hs-footer">
+    <div class="hs-container hs-footer__inner">
+      <span><strong>holyshyte.com</strong> — Clean vibe. Straight labels on what's real.</span>
+      <div class="hs-footer__links">
+        <a href="./about.html">About &amp; No-Dirt Standard</a>
+        <a href="./about.html#reality-rules">Reality Rules</a>
+        <a href="./index.html#submit-tip">Submit a Tip</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Replace YOUR_FORM_ID with your live form endpoint before accepting submissions
+      const ENDPOINT_URL = 'https://formspree.io/mdezzkjw';
+
+      // Graceful fallback if an external image fails to load
+      document.querySelectorAll('.hs-card__media img').forEach((img) => {
+        img.addEventListener(
+          'error',
+          () => {
+            img.closest('.hs-card__media')?.setAttribute('data-img-fallback', 'true');
+            img.style.display = 'none';
+          },
+          { once: true }
+        );
+      });
+
+      const categoryButtons = Array.from(document.querySelectorAll('[data-filter-category]'));
+      const badgeButtons = Array.from(document.querySelectorAll('[data-filter-badge]'));
+      const searchInput = document.getElementById('hs-search-input');
+      const searchClearBtn = document.getElementById('hs-search-clear');
+      const cards = Array.from(document.querySelectorAll('.hs-card'));
+      const countEl = document.getElementById('hs-filter-count');
+      const resetBtn = document.getElementById('hs-filter-reset');
+      const emptyResetBtn = document.getElementById('hs-empty-reset');
+      const emptyStateEl = document.getElementById('hs-empty-state');
+
+      if (cards.length) {
+        const state = { category: 'ALL', badge: 'ALL', query: '' };
+        const normalize = (val) => (val || '').trim().toLowerCase();
+
+        // Pre-index searchable text per card (title, hook, context, category, badge, credit)
+        const cardSearchIndex = new Map(
+          cards.map((card) => {
+            const searchableParts = [
+              card.dataset.category,
+              card.dataset.badge,
+              card.querySelector('.hs-card__title')?.textContent,
+              card.querySelector('.hs-card__hook')?.textContent,
+              card.querySelector('.hs-card__context')?.textContent,
+              card.querySelector('.hs-card__credit')?.textContent,
+            ];
+            return [card, normalize(searchableParts.join(' '))];
+          })
+        );
+
+        function syncActiveButtons(buttons, attrName, activeValue) {
+          buttons.forEach((btn) => {
+            const isMatch = normalize(btn.getAttribute(attrName)) === normalize(activeValue);
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-pressed', String(isMatch));
+          });
+        }
+
+        function updateStatus(visibleCount) {
+          const trimmedQuery = state.query.trim();
+          const hasFilter = state.category !== 'ALL' || state.badge !== 'ALL' || trimmedQuery.length > 0;
+
+          if (searchClearBtn) {
+            searchClearBtn.hidden = trimmedQuery.length === 0;
+          }
+
+          if (countEl) {
+            if (!hasFilter) {
+              countEl.textContent = `Showing all ${cards.length} ${cards.length === 1 ? 'post' : 'posts'}`;
+            } else {
+              const parts = [];
+              if (state.category !== 'ALL') parts.push(state.category);
+              if (state.badge !== 'ALL') parts.push(state.badge);
+              if (trimmedQuery) parts.push(`"${trimmedQuery}"`);
+              countEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'post' : 'posts'} for ${parts.join(' · ')}`;
+            }
+          }
+
+          if (resetBtn) resetBtn.hidden = !hasFilter;
+          if (emptyStateEl) emptyStateEl.hidden = visibleCount > 0;
+        }
+
+        function applyFilters() {
+          const terms = normalize(state.query).split(/\s+/).filter(Boolean);
+          let visibleCount = 0;
+
+          cards.forEach((card) => {
+            const catOk = state.category === 'ALL' || normalize(card.dataset.category) === normalize(state.category);
+            const badgeOk = state.badge === 'ALL' || normalize(card.dataset.badge) === normalize(state.badge);
+            const haystack = cardSearchIndex.get(card) || '';
+            const searchOk = terms.every((term) => haystack.includes(term));
+            const show = catOk && badgeOk && searchOk;
+
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+
+          syncActiveButtons(categoryButtons, 'data-filter-category', state.category);
+          syncActiveButtons(badgeButtons, 'data-filter-badge', state.badge);
+          updateStatus(visibleCount);
+        }
+
+        function resetFilters() {
+          state.category = 'ALL';
+          state.badge = 'ALL';
+          state.query = '';
+          if (searchInput) searchInput.value = '';
+          applyFilters();
+        }
+
+        categoryButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.category = btn.getAttribute('data-filter-category') || 'ALL';
+            applyFilters();
+          });
+        });
+
+        badgeButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.badge = btn.getAttribute('data-filter-badge') || 'ALL';
+            applyFilters();
+          });
+        });
+
+        searchInput?.addEventListener('input', (event) => {
+          state.query = event.target.value || '';
+          applyFilters();
+        });
+
+        searchClearBtn?.addEventListener('click', () => {
+          state.query = '';
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          applyFilters();
+        });
+
+        document.addEventListener('click', (event) => {
+          const tagLink = event.target.closest('.hs-card .hs-tag');
+          if (tagLink) {
+            const card = tagLink.closest('.hs-card');
+            if (card?.dataset.category) {
+              event.preventDefault();
+              state.category = card.dataset.category;
+              applyFilters();
+              document.querySelector('.hs-filters')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }
+        });
+
+        resetBtn?.addEventListener('click', resetFilters);
+        emptyResetBtn?.addEventListener('click', resetFilters);
+        applyFilters();
+      }
+
+      const tipForm = document.getElementById('hs-tip-form');
+      const tipFeedback = document.getElementById('hs-tip-feedback');
+      if (!tipForm || !tipFeedback) return;
+
+      const submitBtn = tipForm.querySelector('.hs-tip-submit');
+      const defaultBtnLabel = submitBtn?.textContent || 'Send Tip';
+
+      function showFeedback(message, type) {
+        tipFeedback.textContent = message;
+        tipFeedback.className = `hs-tip-feedback hs-tip-feedback--${type}`;
+        tipFeedback.hidden = false;
+      }
+
+      function hideFeedback() {
+        tipFeedback.hidden = true;
+        tipFeedback.textContent = '';
+      }
+
+      function isValidHttpUrl(raw) {
+        try {
+          const parsed = new URL(raw.trim());
+          return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch {
+          return false;
+        }
+      }
+
+      function setSubmitting(isSubmitting) {
+        if (!submitBtn) return;
+        submitBtn.disabled = isSubmitting;
+        submitBtn.textContent = isSubmitting ? 'Sending...' : defaultBtnLabel;
+      }
+
+      tipForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideFeedback();
+
+        const urlInput = document.getElementById('tip-url');
+        const categorySelect = document.getElementById('tip-category');
+        const realitySelect = document.getElementById('tip-reality');
+        const hookInput = document.getElementById('tip-hook');
+        const creditInput = document.getElementById('tip-credit');
+        const nodirtCheck = document.getElementById('tip-nodirt');
+
+        const urlVal = (urlInput?.value || '').trim();
+        const categoryVal = categorySelect?.value || '';
+        const realityVal = realitySelect?.value || 'Unsure — verify';
+        const hookVal = (hookInput?.value || '').trim();
+        const creditVal = (creditInput?.value || '').trim();
+
+        if (!isValidHttpUrl(urlVal)) {
+          showFeedback('Please enter a valid http:// or https:// source URL.', 'error');
+          urlInput?.focus();
+          return;
+        }
+
+        if (!categoryVal) {
+          showFeedback('Please choose a category for your tip.', 'error');
+          categorySelect?.focus();
+          return;
+        }
+
+        if (hookVal.length < 10) {
+          showFeedback('Add a short note (at least 10 characters) explaining why it stands out.', 'error');
+          hookInput?.focus();
+          return;
+        }
+
+        if (!nodirtCheck?.checked) {
+          showFeedback('Please confirm the tip fits the No-Dirt Standard before sending.', 'error');
+          nodirtCheck?.focus();
+          return;
+        }
+
+        if (ENDPOINT_URL.includes('YOUR_FORM_ID')) {
+          showFeedback(
+            'Replace YOUR_FORM_ID in ENDPOINT_URL with your live form endpoint before accepting submissions.',
+            'error'
+          );
+          return;
+        }
+
+        const payload = {
+          source_url: urlVal,
+          category: categoryVal,
+          reality_guess: realityVal,
+          note: hookVal,
+          tip_credit: creditVal,
+          no_dirt_confirm: true,
+        };
+
+        setSubmitting(true);
+
+        try {
+          const response = await fetch(ENDPOINT_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Submission failed with status ${response.status}`);
+          }
+
+          tipForm.reset();
+          showFeedback(
+            'Tip sent! We will check it against the No-Dirt Standard and Reality Rules.',
+            'success'
+          );
+        } catch {
+          showFeedback(
+            'Could not send your tip right now. Please try again in a moment.',
+            'error'
+          );
+        } finally {
+          setSubmitting(false);
+        }
+      });
+
+      tipForm.addEventListener('reset', hideFeedback);
+    })();
+  </script>
+</body>
+</html>

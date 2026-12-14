@@ -1,0 +1,90 @@
+<section id="submit-tip" class="hs-tip-section" aria-labelledby="submit-tip-heading">
+  <div class="hs-tip-card">
+    <div class="hs-tip-card__header">
+      <span class="hs-tip-card__eyebrow">Reader Submissions</span>
+      <h2 id="submit-tip-heading" class="hs-tip-card__title">Submit a Tip</h2>
+      <p class="hs-tip-card__sub">
+        Spotted a clip, story, or illusion that stops you cold? Send the link and a quick note. Every tip is reviewed by hand under our <a href="./about.html#no-dirt-standard">No-Dirt Standard</a> and tagged honestly using our <a href="./about.html#reality-rules">Reality Rules</a>.
+      </p>
+    </div>
+
+    <form id="hs-tip-form" class="hs-tip-form" novalidate>
+      <div class="hs-tip-grid">
+        <div class="hs-field hs-field--full">
+          <label class="hs-label" for="tip-url">Source URL <span class="hs-req">*</span></label>
+          <input
+            id="tip-url"
+            name="source_url"
+            type="url"
+            class="hs-input"
+            placeholder="https://example.com/interesting-clip"
+            required
+          />
+          <span class="hs-hint">Link to the original post, video, article, or creator page.</span>
+        </div>
+
+        <div class="hs-field">
+          <label class="hs-label" for="tip-category">Category <span class="hs-req">*</span></label>
+          <select id="tip-category" name="category" class="hs-select" required>
+            <option value="" selected disabled>Choose a category</option>
+            <option value="Physics & Nature">Physics &amp; Nature</option>
+            <option value="Human Feats">Human Feats</option>
+            <option value="Weird History">Weird History</option>
+            <option value="Craft & Illusions">Craft &amp; Illusions</option>
+            <option value="AI Wonders">AI Wonders</option>
+          </select>
+        </div>
+
+        <div class="hs-field">
+          <label class="hs-label" for="tip-reality">Best Guess Reality Badge</label>
+          <select id="tip-reality" name="reality_guess" class="hs-select">
+            <option value="Unsure — verify">Unsure — let editors check</option>
+            <option value="REAL">REAL</option>
+            <option value="STAGED / ILLUSION">STAGED / ILLUSION</option>
+            <option value="AI-GENERATED">AI-GENERATED</option>
+          </select>
+        </div>
+
+        <div class="hs-field hs-field--full">
+          <label class="hs-label" for="tip-hook">Why does it stop you cold? <span class="hs-req">*</span></label>
+          <textarea
+            id="tip-hook"
+            name="note"
+            class="hs-textarea"
+            rows="3"
+            placeholder="One or two quick lines on what makes it jaw-dropping or how an illusion/AI trick works..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="hs-field">
+          <label class="hs-label" for="tip-credit">Tip Credit Handle (Optional)</label>
+          <input
+            id="tip-credit"
+            name="tip_credit"
+            type="text"
+            class="hs-input"
+            placeholder="@yourhandle or name"
+          />
+          <span class="hs-hint">Credited on the card if your tip goes live.</span>
+        </div>
+
+        <div class="hs-field hs-field--check">
+          <label class="hs-check-label">
+            <input id="tip-nodirt" name="no_dirt_confirm" type="checkbox" class="hs-checkbox" required />
+            <span>
+              Fits the <strong>No-Dirt Standard</strong> (no gore, animal cruelty, real-world harm, or sleaze).
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div id="hs-tip-feedback" class="hs-tip-feedback" role="status" aria-live="polite" hidden></div>
+
+      <div class="hs-tip-actions">
+        <button type="submit" class="hs-tip-submit">Send Tip</button>
+        <button type="reset" class="hs-tip-clear">Clear</button>
+      </div>
+    </form>
+  </div>
+</section>

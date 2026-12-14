@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Reality Rules — holyshyte.com</title>
+  <meta
+    name="description"
+    content="Learn how holyshyte.com curates jaw-dropping moments with a clean No-Dirt Standard and straight Reality Badges: REAL, STAGED / ILLUSION, and AI-GENERATED."
+  />
+  <style>
+    :root {
+      --hs-bg: #111318;
+      --hs-surface: #181c24;
+      --hs-surface-2: #141820;
+      --hs-border: rgba(255, 255, 255, 0.1);
+      --hs-border-strong: rgba(255, 255, 255, 0.22);
+      --hs-text: #f3f5f8;
+      --hs-muted: #a6b0c3;
+      --hs-accent: #7dd3fc;
+      --hs-accent-ink: #091018;
+
+      /* Reality Badge palettes */
+      --hs-real-bg: rgba(16, 185, 129, 0.14);
+      --hs-real-border: rgba(16, 185, 129, 0.45);
+      --hs-real-text: #6ee7b7;
+
+      --hs-illusion-bg: rgba(245, 158, 11, 0.14);
+      --hs-illusion-border: rgba(245, 158, 11, 0.45);
+      --hs-illusion-text: #fcd34d;
+
+      --hs-ai-bg: rgba(168, 85, 247, 0.15);
+      --hs-ai-border: rgba(168, 85, 247, 0.45);
+      --hs-ai-text: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--hs-bg);
+      color: var(--hs-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--hs-accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .hs-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Navigation */
+    .hs-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 19, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hs-border);
+    }
+
+    .hs-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 64px;
+      padding: 10px 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hs-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .hs-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .hs-nav__link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--hs-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .hs-nav__link:hover,
+    .hs-nav__link.is-current {
+      color: var(--hs-text);
+    }
+
+    .hs-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--hs-accent);
+      color: var(--hs-accent-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .hs-nav__cta:hover {
+      opacity: 0.92;
+    }
+
+    /* Page Header */
+    .hs-about-hero {
+      padding: 44px 0 24px;
+      border-bottom: 1px solid var(--hs-border);
+    }
+
+    .hs-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hs-accent);
+      margin-bottom: 10px;
+    }
+
+    .hs-about-hero__title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.4vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hs-about-hero__lead {
+      margin: 0 0 18px;
+      font-size: 1.08rem;
+      color: var(--hs-muted);
+      max-width: 64ch;
+    }
+
+    .hs-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hs-jump-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--hs-surface);
+      border: 1px solid var(--hs-border);
+      color: var(--hs-text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hs-jump-link:hover {
+      border-color: var(--hs-border-strong);
+    }
+
+    /* Content Sections */
+    .hs-section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--hs-border);
+      scroll-margin-top: 84px;
+    }
+
+    .hs-section:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 56px;
+    }
+
+    .hs-section__title {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: 750;
+    }
+
+    .hs-section__intro {
+      margin: 0 0 20px;
+      color: var(--hs-muted);
+      max-width: 66ch;
+    }
+
+    .hs-card-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .hs-info-card {
+      background: var(--hs-surface);
+      border: 1px solid var(--hs-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .hs-info-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .hs-info-card__heading {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .hs-info-card__desc {
+      margin: 0;
+      color: var(--hs-muted);
+      font-size: 0.95rem;
+    }
+
+    .hs-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .hs-badge--real {
+      background: var(--hs-real-bg);
+      border-color: var(--hs-real-border);
+      color: var(--hs-real-text);
+    }
+
+    .hs-badge--illusion {
+      background: var(--hs-illusion-bg);
+      border-color: var(--hs-illusion-border);
+      color: var(--hs-illusion-text);
+    }
+
+    .hs-badge--ai {
+      background: var(--hs-ai-bg);
+      border-color: var(--hs-ai-border);
+      color: var(--hs-ai-text);
+    }
+
+    .hs-callout {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--hs-surface-2);
+      border: 1px solid var(--hs-border);
+      color: var(--hs-muted);
+      font-size: 0.92rem;
+    }
+
+    .hs-callout strong {
+      color: var(--hs-text);
+    }
+
+    /* Footer */
+    .hs-footer {
+      border-top: 1px solid var(--hs-border);
+      padding: 24px 0 36px;
+      color: var(--hs-muted);
+      font-size: 0.88rem;
+    }
+
+    .hs-footer__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hs-footer__links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hs-footer__links a {
+      color: var(--hs-muted);
+      text-decoration: none;
+    }
+
+    .hs-footer__links a:hover {
+      color: var(--hs-text);
+    }
+
+    @media (max-width: 600px) {
+      .hs-about-hero {
+        padding-top: 32px;
+      }
+
+      .hs-section {
+        padding: 28px 0;
+      }
+
+      .hs-info-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hs-header">
+    <div class="hs-header__inner">
+      <a class="hs-brand" href="./index.html">HOLYSHYTE.COM</a>
+      <nav class="hs-nav" aria-label="Primary navigation">
+        <a class="hs-nav__link" href="./index.html#feed">Feed</a>
+        <a class="hs-nav__link" href="#reality-rules">Reality Rules</a>
+        <a class="hs-nav__link is-current" href="./about.html">About</a>
+        <a class="hs-nav__cta" href="./index.html#submit-tip">Submit a Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hs-container">
+    <section class="hs-about-hero" aria-labelledby="about-heading">
+      <span class="hs-eyebrow">About holyshyte.com</span>
+      <h1 id="about-heading" class="hs-about-hero__title">Moments that stop you cold—without the dirt.</h1>
+      <p class="hs-about-hero__lead">
+        <strong>holyshyte.com</strong> is a curated feed of jaw-dropping clips, physics, oddball history, clever illusions, and AI wonders. Every post aims for genuine wonder, credits the source, and tells you upfront whether what you are seeing is real, staged, or AI-generated.
+      </p>
+      <div class="hs-jump-links">
+        <a class="hs-jump-link" href="#no-dirt-standard">No-Dirt Standard</a>
+        <a class="hs-jump-link" href="#reality-rules">Reality Rules</a>
+        <a class="hs-jump-link" href="#tips-credits">Tips &amp; Credits</a>
+        <a class="hs-jump-link" href="./index.html#feed">&larr; Back to Feed</a>
+      </div>
+    </section>
+
+    <section id="no-dirt-standard" class="hs-section" aria-labelledby="no-dirt-heading">
+      <h2 id="no-dirt-heading" class="hs-section__title">The No-Dirt Standard</h2>
+      <p class="hs-section__intro">
+        A great <em>&ldquo;holy shit&rdquo;</em> moment doesn&rsquo;t need to be gross, cruel, or sleazy. Before any post goes on the feed, it has to clear three clean lines:
+      </p>
+
+      <div class="hs-card-list">
+        <article class="hs-info-card">
+          <div class="hs-info-card__top">
+            <h3 class="hs-info-card__heading">No gore or graphic injury</h3>
+          </div>
+          <p class="hs-info-card__desc">
+            No gruesome accidents, violent shock clips, or medical distress.
+          </p>
+        </article>
+
+        <article class="hs-info-card">
+          <div class="hs-info-card__top">
+            <h3 class="hs-info-card__heading">No animal cruelty or real-world harm</h3>
+          </div>
+          <p class="hs-info-card__desc">
+            We skip clips where animals are mistreated or people are put in reckless danger for clicks.
+          </p>
+        </article>
+
+        <article class="hs-info-card">
+          <div class="hs-info-card__top">
+            <h3 class="hs-info-card__heading">No sleaze or cheap shock</h3>
+          </div>
+          <p class="hs-info-card__desc">
+            No explicit material, non-consensual clips, or punchlines built on humiliating someone else.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reality-rules" class="hs-section" aria-labelledby="reality-rules-heading">
+      <h2 id="reality-rules-heading" class="hs-section__title">Reality Rules</h2>
+      <p class="hs-section__intro">
+        Half the thrill of an unbelievable clip is knowing what you&rsquo;re actually looking at. Every card on <strong>holyshyte.com</strong> uses one of three Reality Badges:
+      </p>
+
+      <div class="hs-card-list">
+        <article class="hs-info-card">
+          <div class="hs-info-card__top">
+            <h3 class="hs-info-card__heading">Genuine reality</h3>
+            <span class="hs-badge hs-badge--real">REAL</span>
+          </div>
+          <p class="hs-info-card__desc">
+            Real footage, documented history, or real-world phenomena captured without faking the core event. It may be trimmed for pacing or look strange out of context, but the moment itself happened for real.
+          </p>
+        </article>
+
+        <article class="hs-info-card">
+          <div class="hs-info-card__top">
+            <h3 class="hs-info-card__heading">Intentional trickery or setup</h3>
+            <span class="hs-badge hs-badge--illusion">STAGED / ILLUSION</span>
+          </div>
+          <p class="hs-info-card__desc">
+            Practical tricks, forced perspective, camera angles, props, performance, or visual effects built to fool the eye or stage a moment.
+          </p>
+        </article>
+
+        <article class="hs-info-card">
+          <div class="hs-info-card__top">
+            <h3 class="hs-info-card__heading">Synthetic / generative AI</h3>
+            <span class="hs-badge hs-badge--ai">AI-GENERATED</span>
+          </div>
+          <p class="hs-info-card__desc">
+            Created or heavily generated with AI tools. We tag these upfront so you can enjoy the imagination and weirdness without second-guessing what&rsquo;s real.
+          </p>
+        </article>
+      </div>
+
+      <div class="hs-callout">
+        <strong>Unclear provenance?</strong> If a clip&rsquo;s origin isn&rsquo;t solid enough to verify, we don&rsquo;t slap a <code>REAL</code> badge on it just to chase a reaction.
+      </div>
+    </section>
+
+    <section id="tips-credits" class="hs-section" aria-labelledby="tips-heading">
+      <h2 id="tips-heading" class="hs-section__title">Tips &amp; Credits</h2>
+      <p class="hs-section__intro">
+        We link back to original sources and creators whenever possible, and credit readers who send in great finds. Spotted something wild that fits the No-Dirt Standard? Send it in via <strong>Submit a Tip</strong> on the feed.
+      </p>
+    </section>
+  </main>
+
+  <footer class="hs-footer">
+    <div class="hs-footer__inner">
+      <span><strong>holyshyte.com</strong> — Clean vibe. Straight labels on what&rsquo;s real.</span>
+      <div class="hs-footer__links">
+        <a href="./index.html">Feed</a>
+        <a href="#no-dirt-standard">No-Dirt Standard</a>
+        <a href="#reality-rules">Reality Rules</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
