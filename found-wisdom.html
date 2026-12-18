@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Found Wisdom | HolyShyte</title>
+<meta name="description" content="Words found in unexpected places. Read an inscription from a bus stop and add your two cents.">
+<style>
+    :root {
+      --hs-bg: #111318;
+      --hs-surface: #181c24;
+      --hs-surface-2: #141820;
+      --hs-border: rgba(255, 255, 255, 0.1);
+      --hs-border-strong: rgba(255, 255, 255, 0.22);
+      --hs-text: #f3f5f8;
+      --hs-muted: #a6b0c3;
+      --hs-accent: #7dd3fc;
+      --hs-accent-ink: #091018;
+
+      /* Reality Badge palettes */
+      --hs-real-bg: rgba(16, 185, 129, 0.14);
+      --hs-real-border: rgba(16, 185, 129, 0.45);
+      --hs-real-text: #6ee7b7;
+
+      --hs-illusion-bg: rgba(245, 158, 11, 0.14);
+      --hs-illusion-border: rgba(245, 158, 11, 0.45);
+      --hs-illusion-text: #fcd34d;
+
+      --hs-ai-bg: rgba(168, 85, 247, 0.15);
+      --hs-ai-border: rgba(168, 85, 247, 0.45);
+      --hs-ai-text: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--hs-bg);
+      color: var(--hs-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--hs-accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .hs-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Navigation */
+    .hs-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 19, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hs-border);
+    }
+
+    .hs-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 64px;
+      padding: 10px 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hs-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .hs-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .hs-nav__link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--hs-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .hs-nav__link:hover,
+    .hs-nav__link.is-current {
+      color: var(--hs-text);
+    }
+
+    .hs-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--hs-accent);
+      color: var(--hs-accent-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .hs-nav__cta:hover {
+      opacity: 0.92;
+    }
+
+    
+html{scroll-padding-top:90px}
+main.hs-container{max-width:880px;padding-block:clamp(36px,6vw,72px)}
+main{font-size:clamp(17px,1.5vw,19px);color:#d4dbe5;line-height:1.65}
+h1,h2{color:var(--hs-text);line-height:1.1;letter-spacing:-.04em;margin:0 0 22px}
+h1{font-size:clamp(38px,6.3vw,68px);font-weight:850}
+h2{font-size:clamp(28px,4vw,40px)}
+h1+p{font:italic clamp(23px,3vw,31px)/1.35 Georgia,serif;color:var(--hs-accent);max-width:40ch}
+strong{color:var(--hs-text)}main a,main a strong,footer a{color:var(--hs-accent);text-underline-offset:4px}
+section.level2{border-top:1px solid var(--hs-border-strong);padding:42px 0 20px}
+ul{list-style:none;padding:0;margin:24px 0}
+li{padding:15px 20px;border-left:3px solid var(--hs-accent);background:var(--hs-surface);margin:8px 0;border-radius:0 10px 10px 0}
+#reality-rules li:nth-child(1){border-color:#6ee7b7}
+#reality-rules li:nth-child(2){border-color:#ffdc85}
+#reality-rules li:nth-child(3){border-color:#e6baff}
+#no-dirt-standard p:nth-of-type(2){font:italic 1.24em/1.45 Georgia,serif;color:var(--hs-text)}
+.jump,footer .hs-container{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:15px;font-weight:650}
+.jump{padding:10px 0 32px}
+footer{padding:26px 0;background:var(--hs-surface)}
+footer .hs-container{justify-content:space-between}
+.noway-sm{font:650 .64em/0 system-ui;vertical-align:.48em;margin-left:.15em;color:#80d5fa}
+@media(max-width:760px){.hs-header{position:static}.hs-header__inner{gap:8px}.hs-nav{gap:8px 14px}html{scroll-padding-top:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style>
+main.hs-container{max-width:990px;padding-top:45px}
+main h1{font:800 clamp(42px,7vw,74px)/1.06 system-ui;letter-spacing:-.055em;margin:0}
+.lead{color:#b5c2d3;margin:12px 0 32px;font:20px/1.5 system-ui}
+.paper{background:#172332;border:1px solid #344759;border-radius:18px;padding:clamp(20px,4vw,44px);position:relative;overflow:hidden}
+.line{display:flex;align-items:center;gap:12px;font:700 13px/1.5 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#92dbfa}
+.line:before{content:"";width:10px;height:10px;background:#ffc870;box-shadow:0 0 0 4px #473d31;border-radius:50%}
+.paper svg{position:absolute;right:0;top:0;width:27%;opacity:.75}
+blockquote{margin:32px 0 24px;padding:0;border:none;font:italic clamp(25px,4vw,43px)/1.34 Georgia,serif;letter-spacing:-.023em;color:#fff9ee;position:relative}
+.credit{color:#a6c3d9;font-size:15px}
+.encounter{margin:22px 0 26px;max-width:72ch;color:#ccd5e0;line-height:1.6}
+form{border-top:1px solid #364151;padding:24px 0}
+form h2,summary{font:700 25px/1.35 system-ui;letter-spacing:-.03em;margin:0 0 8px;padding:0;border:0}
+label{display:block;color:#e3ebf4;margin:8px 0 14px}
+textarea{display:block;background:#191f29;color:white;width:100%;border:1px solid #445365;border-radius:12px;font:18px/1.5 system-ui;resize:vertical;padding:14px;min-height:90px}
+.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:14px 0}
+button{font:700 16px system-ui;cursor:pointer;border:none;border-radius:10px;background:#7dd3fc;color:#0b1721;padding:13px 20px}
+button:disabled{opacity:.6;cursor:default}output{margin-left:auto;font:15px system-ui;color:#bdd3e6}
+small,[role=status]{display:block;color:#aec2d6;font:15px/1.5 system-ui}
+[role=status]:not(:empty){padding:12px 0;color:#95e2fc;overflow-wrap:anywhere}
+details{border-block:1px solid #364151;padding:20px 0}summary{cursor:pointer;color:#90dbff;margin:0}
+details p{max-width:68ch}details em{color:#ffda9a}
+:focus-visible{outline:3px solid #80d5fa;outline-offset:4px}
+@media(max-width:600px){.paper svg{width:18%}.lead{font-size:17px}.line{font-size:11px}.actions{gap:8px}button{font-size:15px;padding:12px}}
+</style></head><body id="top">
+<header class="hs-header">
+    <div class="hs-header__inner">
+      <a class="hs-brand" href="./index.html">HOLYSHYTE.COM</a>
+      <nav class="hs-nav" aria-label="Primary navigation">
+        <a class="hs-nav__link" href="noway.html">Noway!<sup class="noway-sm" aria-label="service mark">SM</sup></a>
+        <a class="hs-nav__link" href="about.html#reality-rules">Story Labels</a>
+        <a class="hs-nav__link is-current" aria-current="page" href="found-wisdom.html">Found Wisdom</a><a class="hs-nav__link" href="about.html">About</a>
+        <a class="hs-nav__cta" href="./index.html#submit-tip">Submit a Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hs-container"><h1>Found Wisdom</h1>
+<p class="lead"><strong>Wisdom carries no credentials.</strong> We welcome it wherever we find it.</p>
+<article id="bus-stop" aria-label="At the bus stop">
+<div class="paper">
+<svg viewBox="0 0 220 86" aria-hidden="true" fill="none" stroke-width="3"><path d="M25 -8V12Q25 29 42 29H122Q138 29 138 46V52Q138 67 154 67H226" stroke="#7dd3fc"/><path d="M93 -8V34Q93 47 106 47H226" stroke="#ffcb75"/><g fill="#172332" stroke="#bfe8ff"><circle cx="55" cy="29" r="5"/><circle cx="93" cy="29" r="7"/><circle cx="138" cy="47" r="7"/><circle cx="185" cy="67" r="5"/></g></svg>
+<div class="line">01 &nbsp; / &nbsp; At the bus stop</div>
+<blockquote>I spend my life looking for me<br>But the real me I find is not me</blockquote>
+<div class="credit">Author unknown · Copied from a wall near a bus stop by George-Rubin Thomas.</div></div>
+<p class="encounter">On my way to play soccer, I stopped to change buses. Among the graffiti on a nearby wall, I saw these two lines. I copied them onto the back of an ordinary envelope — the kind that brings you bills.</p><p class="encounter">That was about two months ago. The envelope is still on my desk. I’m still thinking about those words.<br>— George-Rubin Thomas</p>
+<form><h2>Your Two Cents</h2>
+<label for="thought-01">Who do you think the writer found?</label>
+<textarea id="thought-01" rows="2" required maxlength="100" aria-describedby="policy-01" placeholder="Your reading, in 100 characters or fewer"></textarea>
+<div class="actions"><button type="submit">Send to the editors</button><output for="thought-01">0 / 100</output></div>
+<small id="policy-01">Replies go to the editors for review. We may publish selected replies anonymously. Please leave out personal details. We use Formspree to receive replies.</small>
+<div role="status"></div></form>
+<details><summary>Our Two Cents</summary>
+<p>We keep coming back to the word <em>real</em>. How can the writer be sure enough to say “the real me” and, in the very same breath, “not me”?</p>
+<p>Perhaps you remember the person you once were and can hardly recognise the person you’ve become. Which of the two gets to say, “That’s not me”?</p>
+<p>There’s another possibility. What if the very act of looking changes the person doing the looking?</p>
+<p>We know almost nothing about the person who wrote those lines. We do know that a stranger on his way to play soccer is still thinking about them.</p>
+<p><strong>The circumstances of a person’s life are a poor measure of the depth of that person’s thoughts.</strong></p>
+<p><em>Our two cents are worth exactly as much as the reasoning behind them.</em></p></details>
+</article>
+<p class="encounter">Do you recognise these lines? If you know who wrote them or where they first appeared, <a href="index.html#submit-tip">send us a source</a>.</p>
+<script>
+document.querySelectorAll('article form').forEach(form=>{
+const field=form.querySelector('textarea'),button=form.querySelector('button'),status=form.querySelector('[role=status]'),article=form.closest('article');
+const count=()=>form.querySelector('output').textContent=field.value.length+' / 100';
+field.oninput=()=>{count();status.textContent=''};
+const preview=location.protocol==='file:'||location.protocol==='about:';
+if(preview){button.textContent='Preview my reply';form.querySelector('small').textContent='Preview only. Nothing is sent or saved.'}
+form.onsubmit=async e=>{
+e.preventDefault();
+const note=field.value.trim();
+if(!note){status.textContent='Write a thought first.';field.focus();return}
+if(preview){status.textContent='Your Two Cents — '+note;return}
+if(button.disabled)return;
+button.disabled=true;field.readOnly=true;
+try{
+const res=await fetch('https://formspree.io/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Found Wisdom — Your Two Cents',source_url:location.origin+location.pathname+'#'+article.id,quote:article.querySelector('blockquote').innerText,note})});
+if(!res.ok)throw Error();
+status.textContent='Thank you. Your response was submitted for review.';field.value='';count()
+}catch{status.textContent='We could not confirm delivery. Your words are still here. Please try again later.'}
+finally{button.disabled=false;field.readOnly=false}
+}
+})
+</script></main><footer><div class="hs-container"><a href="index.html">HolyShyte home</a><a href="noway.html">Watch and read</a><a href="#top">Back to top ↑</a></div><a style="display:block;text-align:center;padding:18px 15px 28px;color:#a8dff8;font:italic 19px/1.45 Georgia,serif" href="about.html#are-we-real">Even if we are fake, let us at least be honest.</a></footer></body></html>
