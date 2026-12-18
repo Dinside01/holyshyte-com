@@ -116,7 +116,8 @@ button[aria-current=page],button.random{color:#0e1925;background:var(--sky)}
 #collection .piece{overflow-wrap:anywhere}
 #collection .piece summary:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffda91;outline-offset:3px}
 @media(max-width:560px){#pages{gap:5px}#pages button{font-size:13px;padding:8px}.tools input{flex-basis:100%}#collection .piece{padding:16px}.control .compare{flex-basis:100%}}
-</style></head>
+</style><script defer src="/visitor-stats.js"></script>
+</head>
 <body id="top">
 <header><nav class="wrap"><a class="logo" href="index.html">HOLYSHYTE.COM</a><div class="links"><a href="#investigate">Is it real?</a><a href="#read">Read</a><a href="#standard">Our Standard</a><a href="found-wisdom.html">Found Wisdom</a><a href="about.html">About</a></div></nav></header>
 <main>
@@ -149,7 +150,7 @@ button[aria-current=page],button.random{color:#0e1925;background:var(--sky)}
 </div>
 <div class="end"><h2>A little mischief in the name.</h2><p>Something almost holy in the way we treat people.</p></div>
 </main>
-<footer><div class="wrap"><a class="logo" href="index.html">HOLYSHYTE.COM</a><a href="about.html#tips-credits">Tips and credits</a><a href="#top">Back to top ↑</a></div><a style="display:block;text-align:center;padding:18px 15px 28px;color:#a8dff8;font:italic 19px/1.45 Georgia,serif" href="about.html#are-we-real">Even if we are fake, let us at least be honest.</a></footer>
+<footer><div class="wrap"><a class="logo" href="index.html">HOLYSHYTE.COM</a><a href="about.html#tips-credits">Tips and credits</a><a href="about.html#privacy">Privacy</a> <a href="#top">Back to top ↑</a></div><a style="display:block;text-align:center;padding:18px 15px 28px;color:#a8dff8;font:italic 19px/1.45 Georgia,serif" href="about.html#are-we-real">Even if we are fake, let us at least be honest.</a></footer>
 <script>const keywords=['rope climbing armless athlete gym feet legs woman','air wind tunnel cylinder flight','dots wheel motion animation','water drops fountain','ocean submarine','liquid ink spikes','coin photo penny','diary books library','glass teardrop','pavement street chalk'];
 function exhibit(box){
  const canvas=box.querySelector('canvas'),c=canvas.getContext('2d'),id=box.closest('.piece').id,
@@ -281,6 +282,7 @@ for(const item of items){
  try{
  const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Noway! — Your Two Cents',selection:item.dataset.title,source_url:url,reality_guess:vote,note:take})});
  if(!res.ok)throw Error();
+g.dispatchEvent(new Event('hs-sent',{bubbles:true}));
  msg.textContent='Thank you. Your impression was sent for review.';submit.textContent='Sent';
  }catch{msg.textContent='Delivery could not be confirmed. Your reply is still here.';submit.disabled=false;txt.readOnly=false;choices.forEach(b=>b.disabled=false)}
  };

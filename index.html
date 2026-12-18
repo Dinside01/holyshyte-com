@@ -750,6 +750,7 @@
 #play-wheel:focus-visible{outline:3px solid white;outline-offset:4px}
 @media(max-width:720px){.nw>.movie{grid-row:1}}
 </style><style>.noway-name{white-space:nowrap}.noway-sm{font-size:.64em;font-weight:650;letter-spacing:.015em;line-height:0;vertical-align:.48em;margin-left:.15em;color:#80d5fa}</style>
+<script defer src="/visitor-stats.js"></script>
 </head>
 <body>
   <header class="hs-header">
@@ -880,7 +881,7 @@
   <footer class="hs-footer">
     <div class="hs-container hs-footer__inner">
       <span><strong>holyshyte.com</strong> — Raising eyebrows without lowering standards of decency.</span>
-      <div class="hs-footer__links"><a href="about.html">About</a><a href="about.html#advertisers">For advertisers</a>
+      <div class="hs-footer__links"><a href="about.html#privacy">Privacy</a> <a href="about.html">About</a><a href="about.html#advertisers">For advertisers</a>
         <a href="noway.html#standard">Noway! Standard</a>
         <a href="about.html#reality-rules">Story Labels</a>
         <a href="./index.html#submit-tip">Submit a Tip</a>
@@ -1000,6 +1001,7 @@
             throw new Error(`Submission failed with status ${response.status}`);
           }
 
+          tipForm.dispatchEvent(new Event('hs-sent',{bubbles:true}));
           tipForm.reset();
           showFeedback(
             'Tip sent! We will check it against the Noway! Standard and Story Labels.',

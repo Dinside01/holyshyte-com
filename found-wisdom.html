@@ -178,7 +178,8 @@ details{border-block:1px solid #364151;padding:20px 0}summary{cursor:pointer;col
 details p{max-width:68ch}details em{color:#ffda9a}
 :focus-visible{outline:3px solid #80d5fa;outline-offset:4px}
 @media(max-width:600px){.paper svg{width:18%}.lead{font-size:17px}.line{font-size:11px}.actions{gap:8px}button{font-size:15px;padding:12px}}
-</style></head><body id="top">
+</style><script defer src="/visitor-stats.js"></script>
+</head><body id="top">
 <header class="hs-header">
     <div class="hs-header__inner">
       <a class="hs-brand" href="./index.html">HOLYSHYTE.COM</a>
@@ -232,9 +233,10 @@ button.disabled=true;field.readOnly=true;
 try{
 const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Found Wisdom — Your Two Cents',source_url:location.origin+location.pathname+'#'+article.id,quote:article.querySelector('blockquote').innerText,note})});
 if(!res.ok)throw Error();
+form.dispatchEvent(new Event('hs-sent',{bubbles:true}));
 status.textContent='Thank you. Your response was submitted for review.';field.value='';count()
 }catch{status.textContent='We could not confirm delivery. Your words are still here. Please try again later.'}
 finally{button.disabled=false;field.readOnly=false}
 }
 })
-</script></main><footer><div class="hs-container"><a href="index.html">HolyShyte home</a><a href="noway.html">Watch and read</a><a href="#top">Back to top ↑</a></div><a style="display:block;text-align:center;padding:18px 15px 28px;color:#a8dff8;font:italic 19px/1.45 Georgia,serif" href="about.html#are-we-real">Even if we are fake, let us at least be honest.</a></footer></body></html>
+</script></main><footer><div class="hs-container"><a href="index.html">HolyShyte home</a><a href="noway.html">Watch and read</a><a href="about.html#privacy">Privacy</a> <a href="#top">Back to top ↑</a></div><a style="display:block;text-align:center;padding:18px 15px 28px;color:#a8dff8;font:italic 19px/1.45 Georgia,serif" href="about.html#are-we-real">Even if we are fake, let us at least be honest.</a></footer></body></html>
