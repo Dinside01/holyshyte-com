@@ -279,7 +279,7 @@ for(const item of items){
  if(preview){msg.textContent=[vote,take].filter(Boolean).join(' · ');return}
  submit.disabled=true;txt.readOnly=true;choices.forEach(b=>b.disabled=true);msg.textContent='Sending…';
  try{
- const res=await fetch('https://formspree.io/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Noway! — Your Two Cents',selection:item.dataset.title,source_url:url,reality_guess:vote,note:take})});
+ const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Noway! — Your Two Cents',selection:item.dataset.title,source_url:url,reality_guess:vote,note:take})});
  if(!res.ok)throw Error();
  msg.textContent='Thank you. Your impression was sent for review.';submit.textContent='Sent';
  }catch{msg.textContent='Delivery could not be confirmed. Your reply is still here.';submit.disabled=false;txt.readOnly=false;choices.forEach(b=>b.disabled=false)}

@@ -230,7 +230,7 @@ if(preview){status.textContent='Your Two Cents — '+note;return}
 if(button.disabled)return;
 button.disabled=true;field.readOnly=true;
 try{
-const res=await fetch('https://formspree.io/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Found Wisdom — Your Two Cents',source_url:location.origin+location.pathname+'#'+article.id,quote:article.querySelector('blockquote').innerText,note})});
+const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Found Wisdom — Your Two Cents',source_url:location.origin+location.pathname+'#'+article.id,quote:article.querySelector('blockquote').innerText,note})});
 if(!res.ok)throw Error();
 status.textContent='Thank you. Your response was submitted for review.';field.value='';count()
 }catch{status.textContent='We could not confirm delivery. Your words are still here. Please try again later.'}
