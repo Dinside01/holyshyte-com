@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noway! | 50 films, stories and challenges | HolyShyte</title>
+<link rel="canonical" href="https://holyshyte.com/noway.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HolyShyte">
+<meta property="og:title" content="Noway! | What do you think?">
+<meta property="og:description" content="Explore 50 films, stories and challenges. You get the first word.">
+<meta property="og:url" content="https://holyshyte.com/noway.html">
+<meta property="og:image" content="https://holyshyte.com/social-noway.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Noway! | What do you think? A blue eye with a tilted golden halo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Noway! | What do you think?">
+<meta name="twitter:description" content="Explore 50 films, stories and challenges. You get the first word.">
+<meta name="twitter:image" content="https://holyshyte.com/social-noway.jpg">
+<meta name="twitter:image:alt" content="Noway! | What do you think? A blue eye with a tilted golden halo.">
+
 <meta name="description" content="Explore 50 films, stories and challenges. Form your own opinion before revealing the evidence.">
 <style>
 *{box-sizing:border-box}
@@ -264,7 +281,7 @@ window.addEventListener('hashchange',()=>jump(location.hash.slice(1)));
 document.querySelectorAll('a[href="#read"]').forEach(a=>a.onclick=e=>{e.preventDefault();jump('read');if(!preview)location.hash='hs-001'});
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open){d.querySelectorAll('video').forEach(v=>v.pause());d.querySelectorAll('details').forEach(t=>t.open=false)}}));
 for(const item of items){
- const g=item.querySelector('.guess'),txt=g.querySelector('textarea'),out=g.querySelector('output'),submit=g.querySelector('.send'),msg=g.querySelector('[role=status]'),share=item.querySelector('.share'),url='https://holyshyte.com/noway.html#'+item.id;
+ const g=item.querySelector('.guess'),txt=g.querySelector('textarea'),out=g.querySelector('output'),submit=g.querySelector('.send'),msg=g.querySelector('[role=status]'),share=item.querySelector('.share'),url=['coins','ladder','roll'].includes(item.id)?'https://holyshyte.com/share-'+item.id+'.html':'https://holyshyte.com/noway.html#'+item.id;
  g.hidden=false;
  if(preview){submit.textContent='Preview reply';g.querySelector('.terms').textContent='Preview only. No replies are sent or saved.'}
  const choices=[...g.querySelectorAll('.options button')];
@@ -280,7 +297,7 @@ for(const item of items){
  if(preview){msg.textContent=[vote,take].filter(Boolean).join(' · ');return}
  submit.disabled=true;txt.readOnly=true;choices.forEach(b=>b.disabled=true);msg.textContent='Sending…';
  try{
- const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Noway! — Your Two Cents',selection:item.dataset.title,source_url:url,reality_guess:vote,note:take})});
+ const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Noway! — Your Two Cents',selection:item.dataset.title,source_url:'https://holyshyte.com/noway.html#'+item.id,reality_guess:vote,note:take})});
  if(!res.ok)throw Error();
 g.dispatchEvent(new Event('hs-sent',{bubbles:true}));
  msg.textContent='Thank you. Your impression was sent for review.';submit.textContent='Sent';
